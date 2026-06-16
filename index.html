@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI观片室 AI 摄影点评产品。面向摄影教学、作业反馈和课程复盘，生成讲评逐字稿与讲评卡片。">
+    <title>AI观片室｜AI 摄影点评产品</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="AI观片室首页">
+            <img class="brand-mark" src="./assets/brand-mark.png" alt="" aria-hidden="true">
+            <span>AI观片室</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="#capabilities">它做什么</a>
+            <a href="#demo">在线试用</a>
+            <a href="#scenes">适合谁用</a>
+        </nav>
+        <a class="header-cta" href="#demo">开始试用</a>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="hero-index" aria-hidden="true">01 / SEE · THINK · RESPOND</p>
+                <h1 id="hero-title">
+                    <span>让每一份摄影作品，</span>
+                    <span>都被认真点评反馈</span>
+                </h1>
+                <p class="hero-lead">
+                    AI观片室帮助摄影老师快速完成点评工作。学员提交作品后，AI可以直接生成点评结果，并交付讲解视。
+                </p>
+                <p class="hero-note">专为摄影教师 · 课程助教 · 培训机构 · 摄影爱好者打造</p>
+            </div>
+            <figure class="hero-media">
+                <img src="./assets/mountain-photographer.png" alt="摄影师站在云海山脊上拍摄远山">
+                <figcaption>
+                    <span>CRITIQUE FRAME 01</span>
+                    <span>35mm · f/8 · 1/320s</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="workflow" id="capabilities" aria-labelledby="capabilities-title">
+            <div class="workflow-copy">
+                <p class="section-number">02 / WHAT IT HELPS WITH</p>
+                <h2 id="capabilities-title">它能帮老师完成从点评到交付的整套流程</h2>
+                <p>
+                    真实使用时，老师面对的是一批学员作品。AI观片室从看图分析、生成讲评、老师复核，一直到最终交付讲解视频，
+                    把整条点评流程串起来。
+                </p>
+            </div>
+            <div class="workflow-cards" aria-label="产品能力">
+                <article>
+                    <span class="workflow-number">识别</span>
+                    <h3>识别作品重点</h3>
+                    <p>围绕构图、光影、叙事等维度，先找出照片里最值得讲的地方。</p>
+                </article>
+                <article>
+                    <span class="workflow-number">撰写</span>
+                    <h3>生成讲评内容</h3>
+                    <p>把观察、判断和练习建议整理成老师可复核、可修改的讲评稿。</p>
+                </article>
+                <article>
+                    <span class="workflow-number">交付</span>
+                    <h3>交付讲解视频</h3>
+                    <p>老师确认后，不只可以发出文字点评，还可以进一步交付可观看的讲解视频。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section" id="demo" aria-labelledby="demo-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-number">03 / PRODUCT EXPERIENCE</p>
+                    <h2 id="demo-title">选一张作品，生成摄影讲评</h2>
+                </div>
+            </div>
+
+            <div class="workbench">
+                <aside class="photo-rail" aria-label="作品选择">
+                    <div class="rail-heading">
+                        <span>作品库</span>
+                        <span>3 张示例</span>
+                    </div>
+                    <button class="photo-thumb is-active" type="button" data-photo="mountain" aria-pressed="true">
+                        <span class="thumb-index">01</span>
+                        <img src="./assets/mountain-photographer.png" alt="">
+                        <span class="thumb-title">云上取景</span>
+                    </button>
+                    <button class="photo-thumb" type="button" data-photo="alley" aria-pressed="false">
+                        <span class="thumb-index">02</span>
+                        <img src="./assets/old-city-light.png" alt="">
+                        <span class="thumb-title">巷口晨光</span>
+                    </button>
+                    <button class="photo-thumb" type="button" data-photo="lake" aria-pressed="false">
+                        <span class="thumb-index">03</span>
+                        <img src="./assets/winter-lake.png" alt="">
+                        <span class="thumb-title">冬湖来信</span>
+                    </button>
+                </aside>
+
+                <div class="photo-stage">
+                    <div class="stage-toolbar">
+                        <div>
+                            <span id="stageTitle">云上取景</span>
+                            <span id="stageMeta">示例作品 · 横向构图</span>
+                        </div>
+                        <button type="button" id="fitButton">适应画布</button>
+                    </div>
+                    <div class="stage-canvas" id="stageCanvas">
+                        <img id="stageImage" src="./assets/mountain-photographer.png" alt="当前待点评摄影作品">
+                        <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+                        <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+                    </div>
+                    <div class="stage-footer">
+                        <span id="zoomLabel">58%</span>
+                        <input id="zoomRange" type="range" min="45" max="100" value="58" aria-label="照片缩放">
+                        <button type="button" id="originalButton">查看原图</button>
+                    </div>
+                </div>
+
+                <div class="critique-panel">
+                    <div class="panel-form" id="panelForm">
+                        <div class="panel-heading">
+                            <p>CRITIQUE BRIEF</p>
+                            <h3>选择这次点评重点</h3>
+                        </div>
+
+                        <fieldset class="focus-options">
+                            <legend>这次作业重点看什么</legend>
+                            <label>
+                                <input type="checkbox" name="focus" value="composition" checked>
+                                <span>构图与视觉动线</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="focus" value="light">
+                                <span>光影与色彩</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="focus" value="story">
+                                <span>情绪与叙事</span>
+                            </label>
+                        </fieldset>
+
+                        <button class="generate-button" id="generateButton" type="button">
+                            <span>生成讲评逐字稿</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                        <p class="form-footnote">AI 会围绕作品内容与点评重点，整理成老师可复核、可交付的讲评逐字稿。</p>
+                    </div>
+
+                    <div class="loading-state" id="loadingState" hidden aria-live="polite">
+                        <div class="loading-orbit" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <p class="loading-kicker">正在阅读画面</p>
+                        <h3 id="loadingMessage">先看主体与环境的关系</h3>
+                        <div class="progress-track"><span id="progressBar"></span></div>
+                        <p id="progressText">分析画面结构 · 18%</p>
+                    </div>
+
+                    <div class="result-state" id="resultState" hidden>
+                        <div class="result-header">
+                            <div>
+                                <p>VOICE SCRIPT</p>
+                                <h3>讲评逐字稿</h3>
+                            </div>
+                            <button type="button" id="regenerateButton">重新生成</button>
+                        </div>
+                        <div class="result-scroll" id="resultContent"></div>
+                        <div class="result-actions">
+                            <button class="button-copy" id="copyButton" type="button">复制逐字稿</button>
+                            <button class="button-card" id="cardButton" type="button">生成讲评卡片</button>
+                        </div>
+                        <button class="edit-result-button" id="editResultButton" type="button">修改口播稿</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery" aria-labelledby="delivery-title">
+            <div class="delivery-copy">
+                <p class="section-number">04 / DELIVERY FORMAT</p>
+                <h2 id="delivery-title">不只交付点评文字，也可以交付讲解视频</h2>
+                <p>
+                    AI能直接生成口播内容，配合作品画面生成讲解视频。学员不仅能看到修改建议，也能听到老师如何观察画面、判断问题和给出练习方向。
+                </p>
+            </div>
+            <div class="delivery-showcase">
+                <figure class="delivery-video-frame">
+                    <video controls preload="metadata">
+                        <source src="./assets/demovideo.mp4" type="video/mp4">
+                    </video>
+                </figure>
+            </div>
+        </section>
+
+        <section class="scenes" id="scenes" aria-labelledby="scenes-title">
+            <div class="scenes-intro">
+                <p class="section-number">05 / WHERE IT FITS</p>
+                <h2 id="scenes-title">适合这些人使用</h2>
+                <p>它主要用于摄影作品点评、作业反馈和课程复盘。老师可以先获得讲评逐字稿，再结合课程要求复核、调整并交付给学员。</p>
+            </div>
+            <div class="scene-list">
+                <article>
+                    <h3>摄影教师</h3>
+                    <p>先拿到结构化点评初稿，再把时间留给更关键的作品判断和个性化提醒。</p>
+                </article>
+                <article>
+                    <h3>课程助教</h3>
+                    <p>按统一格式整理作业反馈，让多位助教给出的表达更稳定、更容易复核。</p>
+                </article>
+                <article>
+                    <h3>培训机构</h3>
+                    <p>把常用点评结构、课程话术和交付方式沉淀下来，减少重复培训成本。</p>
+                </article>
+                <article>
+                    <h3>摄影爱好者</h3>
+                    <p>带着问题重新观看自己的照片，获得下一次拍摄可以练习的方向。</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="customization" aria-labelledby="customization-title">
+            <div class="customization-intro">
+                <p class="section-number">06 / CUSTOM LOGIC</p>
+                <h2 id="customization-title">不止摄影点评，教育场景的点评逻辑我们都可定制</h2>
+                <p>摄影只是一个示例。只要教学中存在作品、作业、练习或表达训练，我们都可以按课程标准和老师习惯，定制对应的点评维度、表达方式和交付形式。</p>
+            </div>
+            <div class="customization-list">
+                <article>
+                    <h3>按课程标准定制</h3>
+                    <p>不同课程可以配置不同评价维度，比如构图、表达、逻辑、步骤、创意、规范性或完成度。</p>
+                </article>
+                <article>
+                    <h3>按老师话术定制</h3>
+                    <p>点评语气、反馈结构和练习建议可以贴合老师自己的教学风格，避免生成内容太通用。</p>
+                </article>
+                <article>
+                    <h3>按交付形式定制</h3>
+                    <p>可以输出文字反馈、讲评卡片，也可以继续生成适合讲解视频使用的口播稿。</p>
+                </article>
+                <article>
+                    <h3>适配更多教育场景</h3>
+                    <p>美术、设计、写作等需要点评和复盘的课程，都可以沉淀成自己的点评流程。</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <span class="footer-brand">AI观片室</span>
+            <p>面向摄影教学的 AI 作品讲评工具</p>
+        </div>
+        <span class="footer-signature">SEE · THINK · RESPOND</span>
+    </footer>
+
+    <dialog class="card-dialog" id="cardDialog">
+        <div class="dialog-shell">
+            <div class="dialog-header">
+                <div>
+                    <p>SHAREABLE CARD</p>
+                    <h2>讲评卡片</h2>
+                </div>
+                <button type="button" id="closeDialogButton" aria-label="关闭">×</button>
+            </div>
+            <div class="critique-card" id="critiqueCard">
+                <img id="cardImage" src="./assets/mountain-photographer.png" alt="">
+                <div class="card-copy">
+                    <div class="card-meta">
+                        <span>AI观片室 · 讲评卡片</span>
+                        <span id="cardDate"></span>
+                    </div>
+                    <h3 id="cardTitle">云上取景</h3>
+                    <blockquote id="cardQuote"></blockquote>
+                    <p id="cardSuggestion"></p>
+                    <div class="card-signature">SEE · THINK · RESPOND</div>
+                </div>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" id="downloadCardButton">下载讲评卡片</button>
+                <button type="button" id="dialogBackButton">返回逐字稿</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+</body>
+</html>
